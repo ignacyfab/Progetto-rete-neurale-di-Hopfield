@@ -1,0 +1,20 @@
+[
+{
+  "directory": "/home/ignacykarol/Dokumenty/Progetto rete neurale di Hopkins/build",
+  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Debug\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -g -fsanitize=address,undefined -std=c++20 -fmodules-ts -fmodule-mapper=CMakeFiles/progetto_rete_neurale.dir/Debug/main.cpp.o.modmap -MD -fdeps-format=p1689r5 -x c++ -o CMakeFiles/progetto_rete_neurale.dir/Debug/main.cpp.o -c \"/home/ignacykarol/Dokumenty/Progetto rete neurale di Hopkins/main.cpp\"",
+  "file": "/home/ignacykarol/Dokumenty/Progetto rete neurale di Hopkins/main.cpp",
+  "output": "CMakeFiles/progetto_rete_neurale.dir/Debug/main.cpp.o"
+},
+{
+  "directory": "/home/ignacykarol/Dokumenty/Progetto rete neurale di Hopkins/build",
+  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"Release\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O3 -DNDEBUG -std=c++20 -fmodules-ts -fmodule-mapper=CMakeFiles/progetto_rete_neurale.dir/Release/main.cpp.o.modmap -MD -fdeps-format=p1689r5 -x c++ -o CMakeFiles/progetto_rete_neurale.dir/Release/main.cpp.o -c \"/home/ignacykarol/Dokumenty/Progetto rete neurale di Hopkins/main.cpp\"",
+  "file": "/home/ignacykarol/Dokumenty/Progetto rete neurale di Hopkins/main.cpp",
+  "output": "CMakeFiles/progetto_rete_neurale.dir/Release/main.cpp.o"
+},
+{
+  "directory": "/home/ignacykarol/Dokumenty/Progetto rete neurale di Hopkins/build",
+  "command": "/usr/bin/c++ -DCMAKE_INTDIR=\\\"RelWithDebInfo\\\"  -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow -Wimplicit-fallthrough -Wextra-semi -Wold-style-cast -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS -D_GLIBCXX_SANITIZE_STD_ALLOCATOR -O2 -g -DNDEBUG -std=c++20 -fmodules-ts -fmodule-mapper=CMakeFiles/progetto_rete_neurale.dir/RelWithDebInfo/main.cpp.o.modmap -MD -fdeps-format=p1689r5 -x c++ -o CMakeFiles/progetto_rete_neurale.dir/RelWithDebInfo/main.cpp.o -c \"/home/ignacykarol/Dokumenty/Progetto rete neurale di Hopkins/main.cpp\"",
+  "file": "/home/ignacykarol/Dokumenty/Progetto rete neurale di Hopkins/main.cpp",
+  "output": "CMakeFiles/progetto_rete_neurale.dir/RelWithDebInfo/main.cpp.o"
+}
+]
