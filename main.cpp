@@ -4,8 +4,6 @@
 #include <cstdio>
 #include <cmath>
 
-//qua bisogna aggiugnere funzione che croppa immagine a 64*64 con metodo dell'interpolazione lineare
-
 int get_binary_value(unsigned int R, unsigned int G, unsigned int B);
 std::vector<uint8_t> bl_resize(sf::Image image, unsigned int new_width,unsigned int new_heigth);
 
@@ -31,8 +29,6 @@ int main()
 // Creo vettore con informazioni dei pixel accesi e spenti
 //Nota ho messo unsigned int i nei loop for per evitare avviso di star comparando unsigned e non unsigned
 
-    const uint8_t* pixels = image.getPixelsPtr();
-    std::vector<uint8_t> data;
     std::vector<int> binary_pattern;
     std::vector<uint8_t> data_bw;
     std::vector<uint8_t> data_resized = bl_resize(image,STD_WIDTH,STD_HEIGHT);
@@ -42,13 +38,10 @@ int main()
     image_bl.create(STD_WIDTH,STD_HEIGHT,data_resized.data());
     image_bl.saveToFile("Images/orecchino_bl.jpg");
 
-    for(unsigned int i =0; i < width*heigth*4; ++i){
-        data.push_back(pixels[i]);
-    }
-    for(unsigned int i =0; i < data.size(); i+=4){
-        unsigned int R = static_cast<int>(data[i]);
-        unsigned int G = static_cast<int>(data[i+1]);
-        unsigned int B = static_cast<int>(data[i+2]);
+    for(unsigned int i =0; i < data_resized.size(); i+=4){
+        unsigned int R = static_cast<int>(data_resized[i]);
+        unsigned int G = static_cast<int>(data_resized[i+1]);
+        unsigned int B = static_cast<int>(data_resized[i+2]);
         binary_pattern.push_back(get_binary_value(R,G,B));
     }
 
@@ -62,7 +55,7 @@ int main()
     }
 
     sf::Image image_bw;
-    image_bw.create(width, heigth, data_bw.data());
+    image_bw.create(STD_WIDTH, STD_HEIGHT, data_bw.data());
     image_bw.saveToFile("Images/orecchino_bw.jpg");
 
     return 0;
