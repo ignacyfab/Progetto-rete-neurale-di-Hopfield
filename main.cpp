@@ -3,9 +3,12 @@
 #include <vector>
 #include <cstdio>
 #include <cmath>
+#include <fstream>
 
 int get_binary_value(unsigned int R, unsigned int G, unsigned int B);
 std::vector<uint8_t> bl_resize(sf::Image image, unsigned int new_width,unsigned int new_heigth);
+
+void learn(std::vector<std::vector<int>> weights, std::vector<int>& pattern, unsigned int width, unsigned int height);
 
 int main()
 {
@@ -57,6 +60,20 @@ int main()
     sf::Image image_bw;
     image_bw.create(STD_WIDTH, STD_HEIGHT, data_bw.data());
     image_bw.saveToFile("Images/orecchino_bw.jpg");
+
+    // calcolo la matrice dei pesi e la salvo in un file binario
+  std::vector<std::vector<int>> weights(binary_pattern.size(), std::vector<int>(binary_pattern.size(), 0));
+
+  learn(weights, binary_pattern, STD_WIDTH, STD_HEIGHT);
+
+  std::ofstream file("weights.bin", std::ios::binary);
+  if (!file) {
+    std::cerr << "Errore apertura file!\n";
+    return 1;
+  }
+
+  for (int i = 0; i < STD_HEIGHT; ++i)
+    file.write(reinterpret_cast<const char*>(weights[i].data()), width);
 
     return 0;
 }
@@ -148,4 +165,13 @@ for(unsigned int i=0; i<new_heigth;i++){
     }
 }
 return data_resized;
+}
+
+void learn(std::vector<std::vector<int>> weights, std::vector<int>& pattern, unsigned int width, unsigned int height) {
+  for (int i = 0; i < height; i++) {
+    for (int j = i; j < width; j++) {
+      if (i != j) weights[i][j] += pattern[i] * pattern[j] / (width * height);
+        weights[j][i] = weights[i][j];
+    }
+  }
 }
