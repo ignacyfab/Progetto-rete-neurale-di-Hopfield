@@ -4,11 +4,21 @@
 #include <cstdio>
 #include <cmath>
 #include <fstream>
+#inlcude <random>
 
 int get_binary_value(unsigned int R, unsigned int G, unsigned int B);
 std::vector<uint8_t> bl_resize(sf::Image image, unsigned int new_width,unsigned int new_heigth);
 
-void learn(std::vector<std::vector<int>> weights, std::vector<int>& pattern, unsigned int width, unsigned int height);
+void learn(std::vector<std::vector<double>> weights, std::vector<int>& pattern, unsigned int width, unsigned int height);
+
+void add_noise(std::vector<int>& pattern, double fraction);
+
+void update_neuron(std::vector<int>& pattern,
+                   const std::vector<std::vector<double>>& weights,
+                   size_t n_index);
+
+double energy(std::vector<int>& pattern,
+              std::vector<std::vector<double>> weights);
 
 int main()
 {
@@ -61,7 +71,7 @@ int main()
     image_bw.create(STD_WIDTH, STD_HEIGHT, data_bw.data());
     image_bw.saveToFile("Images/orecchino_bw.jpg");
 
-    // calcolo la matrice dei pesi e la salvo in un file binario
+    // Calcolo la matrice dei pesi e la salvo in un file binario
   std::vector<std::vector<int>> weights(binary_pattern.size(), std::vector<int>(binary_pattern.size(), 0));
 
   learn(weights, binary_pattern, STD_WIDTH, STD_HEIGHT);
@@ -75,6 +85,88 @@ int main()
   for (int i = 0; i < STD_HEIGHT; ++i)
     file.write(reinterpret_cast<const char*>(weights[i].data()), width);
 
+  // Creo il pattern corrotto da dare in input 
+  std::vector<int> input_pattern = binary_pattern;
+  std::vector<uint8_t> data_input;
+
+  add_noise(input_pattern, 0.2);
+  // Costruisco il vettore per creare l'immagine a partire dal pattern binario corrotto
+  for (int value : input_pattern) {
+    uint8_t colour = (value == 1) ? 255 : 0;
+    data_input.push_back(colour);
+    data_input.push_back(colour);
+    data_input.push_back(colour);
+    data_input.push_back(255);
+  }
+  // Mostro prima l'immagine corrotta
+  sf::Image input_image;
+  input_image.create(STD_WIDTH, STD_HEIGHT, data_input.data());
+
+  sf::RenderWindow window1(sf::VideoMode(STD_WIDTH, STD_HEIGHT), "Input image");
+  sf::Texture texture1;
+  texture1.loadFromImage(input_image);
+
+  sf::Sprite sprite1(texture1);
+
+  while (window1.isOpen()) {
+    sf::Event event;
+    while (window1.pollEvent(event)) {
+      if (event.type == sf::Event::Closed) window1.close();
+    }
+
+    window1.clear();
+    window1.draw(sprite1);
+    window1.display();
+  }
+  // Aggiorno ogni neurone del pattern in input 
+  std::vector<int> rec_pattern = input_pattern;
+  std::vector<uint8_t> data_rec;
+
+  bool changed = true;
+
+  while (changed) {
+    changed = false;
+    for (size_t i = 0; i < rec_pattern.size(); i++) {
+      int old_value = rec_pattern[i];
+      update_neuron(rec_pattern, weights, i);
+      if (rec_pattern[i] != old_value) changed = true;
+
+      // Stampo l'energia ogni 400 neuroni
+      if (i % 400 == 0)
+        std::cout << "Energia  = " << energy(rec_pattern, weights) << "\n";
+    }
+  }
+
+  std::cout << "Energia finale =" << energy(rec_pattern, weights) << "\n";
+
+  for (int value : rec_pattern) {
+    uint8_t colour = (value == 1) ? 255 : 0;
+    data_rec.push_back(colour);
+    data_rec.push_back(colour);
+    data_rec.push_back(colour);
+    data_rec.push_back(255);
+  }
+  // Mostro l'immagine riconosciuta, per controllare che sia l'originale
+  sf::Image rec_image;
+  rec_image.create(STD_WIDTH, STD_HEIGHT, data_rec.data());
+
+  sf::RenderWindow window2(sf::VideoMode(STD_WIDTH, STD_HEIGHT),
+                           "Recognized image");
+  sf::Texture texture2;
+  texture2.loadFromImage(rec_image);
+
+  sf::Sprite sprite2(texture2);
+
+  while (window2.isOpen()) {
+    sf::Event event;
+    while (window2.pollEvent(event)) {
+      if (event.type == sf::Event::Closed) window2.close();
+    }
+
+    window2.clear();
+    window2.draw(sprite2);
+    window2.display();
+  }
     return 0;
 }
 
@@ -174,4 +266,40 @@ void learn(std::vector<std::vector<int>> weights, std::vector<int>& pattern, uns
         weights[j][i] = weights[i][j];
     }
   }
+}
+
+void add_noise(std::vector<int>& pattern, double fraction) {
+  size_t N = pattern.size();
+  size_t nFlip = static_cast<size_t>(fraction * N);
+
+  // Inverto casualmente una frazione dei neuroni
+  for (size_t i = 0; i < nFlip; i++) {
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    std::uniform_int_distribution<size_t> dist{0, N - 1};
+
+    pattern[dist(gen)] *= -1;
+  }
+}
+
+void update_neuron(std::vector<int>& pattern,
+                   const std::vector<std::vector<double>>& weights,
+                   size_t n_index) {
+  double sum = 0;
+  for (size_t i = 0; i < pattern.size(); i++) {
+    if (i != n_index) sum += weights[n_index][i] * pattern[i];
+  }
+  pattern[n_index] = (sum >= 0) ? 1 : -1;
+}
+
+double energy(std::vector<int>& pattern,
+              std::vector<std::vector<double>> weights) {
+  double E = 0;
+  size_t N = pattern.size();
+  for (size_t i = 0; i < N; i++) {
+    for (size_t j = i + 1; j < N; j++) {
+      E += weights[i][j] * pattern[i] * pattern[j];
+    }
+  }
+  return -E;
 }
