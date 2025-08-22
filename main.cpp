@@ -1,7 +1,6 @@
 #include <SFML/Graphics.hpp>
 #include <fstream>
 #include <iostream>
-
 #include "imageOps.hpp"
 #include "network.hpp"
 
@@ -19,7 +18,7 @@ int main() {
 
   // Resize e conversione in pattern binario
   std::vector<uint8_t> data_resized = bl_resize(image, STD_WIDTH, STD_HEIGHT);
-  std::vector<int> binary_pattern = imageToBinaryPattern(data_resized);
+  std::vector<int> binary_pattern = dataToPattern(data_resized);
 
   // Creo rete di Hopfield
   Network net(binary_pattern.size());
@@ -42,7 +41,7 @@ int main() {
 
   // Creo immagine binaria originale
   sf::Image image_bw;
-  std::vector<uint8_t> data_bw = binaryPatternToImage(binary_pattern);
+  std::vector<uint8_t> data_bw = patternToData(binary_pattern);
   image_bw.create(STD_WIDTH, STD_HEIGHT, data_bw.data());
   image_bw.saveToFile("Images/orecchino_bw.jpg");
 
@@ -51,7 +50,7 @@ int main() {
   net.addNoise(input_pattern, 0.2);
 
   sf::Image input_image;
-  std::vector<uint8_t> data_input = binaryPatternToImage(input_pattern);
+  std::vector<uint8_t> data_input = patternToData(input_pattern);
   input_image.create(STD_WIDTH, STD_HEIGHT, data_input.data());
 
   // Mostro immagine rumorosa
@@ -76,7 +75,7 @@ int main() {
   std::vector<int> rec_pattern = net.recall(input_pattern);
 
   sf::Image rec_image;
-  std::vector<uint8_t> data_rec = binaryPatternToImage(rec_pattern);
+  std::vector<uint8_t> data_rec = patternToData(rec_pattern);
   rec_image.create(STD_WIDTH, STD_HEIGHT, data_rec.data());
 
   // Mostro immagine ricostruita
