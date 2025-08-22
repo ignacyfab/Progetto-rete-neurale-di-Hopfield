@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.28)
-project(progetto_rete_neurale VERSION 0.1.0)
+project(neural_network VERSION 0.1.0)
 
 # abilita il supporto per i test, tra cui l'opzione BUILD_TESTING usata sotto
 include(CTest)
@@ -37,9 +37,9 @@ find_package(SFML 2.6 COMPONENTS graphics REQUIRED)
 
 # dichiara un eseguibile chiamato "progetto", prodotto a partire dai file sorgente indicati
 # sostituire "progetto" con il nome del proprio eseguibile e i file sorgente con i propri (con nomi sensati!)
-add_executable(progetto_rete_neurale main.cpp)
+add_executable(neural_network main.cpp imageOps.cpp network.cpp)
 # nel caso si usi SFML. analogamente per eventuali altre librerie
-target_link_libraries(progetto_rete_neurale PRIVATE sfml-graphics)
+target_link_libraries(neural_network PRIVATE sfml-graphics)
 
 # aggiungere eventuali altri eseguibili
 
