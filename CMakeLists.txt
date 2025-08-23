@@ -37,11 +37,13 @@ find_package(SFML 2.6 COMPONENTS graphics REQUIRED)
 
 # dichiara un eseguibile chiamato "progetto", prodotto a partire dai file sorgente indicati
 # sostituire "progetto" con il nome del proprio eseguibile e i file sorgente con i propri (con nomi sensati!)
-add_executable(progetto_rete_neurale main.cpp imageOps.cpp network.cpp)
+add_executable(network main.cpp image_ops.cpp network.cpp)
 # nel caso si usi SFML. analogamente per eventuali altre librerie
-target_link_libraries(progetto_rete_neurale PRIVATE sfml-graphics)
+target_link_libraries(network PRIVATE sfml-graphics)
 
 # aggiungere eventuali altri eseguibili
+add_executable(training train.cpp image_ops.cpp network.cpp)
+target_link_libraries(training PRIVATE sfml-graphics)
 
 # il testing e' abilitato di default
 # per disabilitarlo, passare -DBUILD_TESTING=OFF a cmake durante la fase di configurazione

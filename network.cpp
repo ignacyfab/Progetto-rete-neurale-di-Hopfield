@@ -3,15 +3,45 @@
 #include <iostream>
 #include <random>
 
+namespace hopNet {
+
 Network::Network(size_t size) : weights(size, std::vector<double>(size, 0.0)) {}
 
-void Network::train(const std::vector<int>& pattern) {
+/* void Network::train(const std::vector<int>& pattern) {
   size_t N = pattern.size();
   for (size_t i = 0; i < N; i++) {
     for (size_t j = i + 1; j < N; j++) {
       weights[i][j] += pattern[i] * pattern[j] / static_cast<double>(N);
       weights[j][i] = weights[i][j];
     }
+  }
+}
+*/
+
+void Network::train(const std::vector<std::vector<int>>& patterns) {
+  if (patterns.empty()) {
+    return;
+  }
+
+  for (auto& row : weights) {
+    std::fill(row.begin(), row.end(), 0.0);
+  }
+
+  size_t N = patterns[0].size();
+
+  for (const auto& pattern : patterns) {
+    for (size_t i = 0; i < N; i++) {
+      for (size_t j = i + 1; j < N; j++) {
+        double value = static_cast<double>(pattern[i]) *
+                       static_cast<double>(pattern[j]) / static_cast<double>(N);
+        weights[i][j] += value;
+        weights[j][i] += value;
+      }
+    }
+  }
+
+  for (size_t i = 0; i < N; i++) {
+    weights[i][i] = 0.0;
   }
 }
 
@@ -29,15 +59,15 @@ void Network::addNoise(std::vector<int>& pattern, double fraction) {
 }
 
 void Network::updateNeuron(std::vector<int>& pattern, size_t n_index) const {
-  double sum = 0;
+  double sum = 0.0;
   for (size_t i = 0; i < pattern.size(); i++) {
     if (i != n_index) sum += weights[n_index][i] * pattern[i];
   }
-  pattern[n_index] = (sum >= 0) ? 1 : -1;
+  pattern[n_index] = (sum >= 0.0) ? 1 : -1;
 }
 
 double Network::energy(const std::vector<int>& pattern) const {
-  double E = 0;
+  double E = 0.0;
   size_t N = pattern.size();
   for (size_t i = 0; i < N; i++) {
     for (size_t j = i + 1; j < N; j++) {
@@ -47,8 +77,7 @@ double Network::energy(const std::vector<int>& pattern) const {
   return -E;
 }
 
-std::vector<int> Network::recall(const std::vector<int>& input_pattern,
-                                 bool verbose) const {
+std::vector<int> Network::recall(const std::vector<int>& input_pattern) const {
   std::vector<int> rec_pattern = input_pattern;
   bool changed = true;
 
@@ -68,3 +97,4 @@ std::vector<int> Network::recall(const std::vector<int>& input_pattern,
 
   return rec_pattern;
 }
+}  // namespace hopNet
