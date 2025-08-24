@@ -5,11 +5,7 @@
 #include <vector>
 
 namespace hopNet {
-    class Picture{
-        sf::Image image;
-        std::vector<int> binary_pattern;
-    };
-
+    
 int get_binary_value(unsigned int R, unsigned int G, unsigned int B);
 std::vector<uint8_t> bl_resize(sf::Image image, unsigned int new_width,
                                unsigned int new_height);
